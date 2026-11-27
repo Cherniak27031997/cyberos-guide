@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Рівні й XP, досягнення, квести, кешбек за поповнення і за витрати, знижки, промокоди й реферали з прикладами.">
+<style>
+  html, body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+<title>Програма лояльності</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+    --ink: #0F1425;
+    --ink-2: #2B3450;
+    --muted: #5A6280;
+    --paper: #F7F8FB;
+    --surface: #FFFFFF;
+    --line: #E2E5EE;
+    --accent: #4F46E5;
+    --accent-soft: #EEF0FE;
+    --warn: #B45309;
+    --warn-soft: #FEF6E7;
+    --ok: #047857;
+    --ok-soft: #E9F6F1;
+    --shadow: 0 1px 2px rgba(15, 20, 37, .06), 0 12px 28px -18px rgba(15, 20, 37, .35);
+    --radius: 10px;
+    --step-font: 'Manrope', 'Trebuchet MS', sans-serif;
+    --body-font: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+    --mono-font: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #EEF1F8;
+      --ink-2: #C6CCDD;
+      --muted: #949CB5;
+      --paper: #0B0F1A;
+      --surface: #131926;
+      --line: #262E42;
+      --accent: #8B85F5;
+      --accent-soft: #1D2237;
+      --warn: #E9A23B;
+      --warn-soft: #2A2113;
+      --ok: #4BC299;
+      --ok-soft: #12261F;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 16px 34px -20px rgba(0, 0, 0, .8);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink: #EEF1F8;
+    --ink-2: #C6CCDD;
+    --muted: #949CB5;
+    --paper: #0B0F1A;
+    --surface: #131926;
+    --line: #262E42;
+    --accent: #8B85F5;
+    --accent-soft: #1D2237;
+    --warn: #E9A23B;
+    --warn-soft: #2A2113;
+    --ok: #4BC299;
+    --ok-soft: #12261F;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 16px 34px -20px rgba(0, 0, 0, .8);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 16px/1.62 var(--body-font);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px 96px; }
+
+  /* ── шапка ─────────────────────────────────────────────── */
+  .masthead { padding: 56px 0 28px; border-bottom: 1px solid var(--line); }
+  .kicker {
+    font: 500 12px/1 var(--mono-font);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 14px;
+  }
+  h1 {
+    font: 800 clamp(32px, 5vw, 46px)/1.08 var(--step-font);
+    letter-spacing: -.02em;
+    margin: 0 0 14px;
+    text-wrap: balance;
+  }
+  .lede { margin: 0; max-width: 62ch; color: var(--ink-2); font-size: 17px; }
+  .facts {
+    display: flex; flex-wrap: wrap; gap: 10px 28px;
+    margin: 26px 0 0; padding: 0; list-style: none;
+  }
+  .facts div { display: flex; flex-direction: column; gap: 2px; }
+  .facts dt { font: 500 11px/1 var(--mono-font); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .facts dd { margin: 0; font: 600 15px/1.3 var(--body-font); }
+
+  /* ── навігація кроків ──────────────────────────────────── */
+  .rail {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; gap: 6px; align-items: center;
+    padding: 12px 0; margin-bottom: 8px;
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+  }
+  .rail a {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 13px 7px 9px;
+    border-radius: 999px;
+    color: var(--ink-2); text-decoration: none;
+    font: 600 13.5px/1 var(--body-font);
+    border: 1px solid transparent;
+  }
+  .rail a:hover, .rail a:focus-visible { background: var(--accent-soft); color: var(--accent); outline: none; }
+  .rail a.rail-home { border-color: var(--line); background: var(--surface); }
+  .rail a.rail-home i { background: none; color: var(--ink-2); }
+  .rail a.done { color: var(--ok); }
+  .rail a i {
+    display: grid; place-items: center;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    font: 600 11px/1 var(--mono-font); font-style: normal;
+  }
+  .rail a.done i { background: var(--ok-soft); color: var(--ok); }
+
+  /* ── крок ──────────────────────────────────────────────── */
+  .step { padding: 52px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 68px; }
+  .step:last-of-type { border-bottom: 0; }
+  .step-head { display: grid; grid-template-columns: 54px 1fr; gap: 18px; align-items: start; }
+  .step-num {
+    font: 800 34px/1 var(--step-font);
+    color: var(--accent);
+    letter-spacing: -.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .step h2 { font: 600 clamp(23px, 3vw, 29px)/1.2 var(--step-font); margin: 0 0 8px; letter-spacing: -.015em; text-wrap: balance; }
+  .step-head p { margin: 0; color: var(--ink-2); max-width: 64ch; }
+  .step-body { margin-top: 28px; display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: 28px; align-items: start; }
+  @media (max-width: 900px) { .step-body { grid-template-columns: 1fr; } }
+
+  /* ── підказки ──────────────────────────────────────────── */
+  .hints { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+  .hints li {
+    display: grid; grid-template-columns: 24px 1fr; gap: 12px;
+    padding: 11px 12px; border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: default;
+    transition: background .14s ease, border-color .14s ease;
+  }
+  .hints li:hover, .hints li.on { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 28%, transparent); }
+  .hint-num {
+    display: grid; place-items: center;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    font: 600 12px/1 var(--mono-font);
+  }
+  .hint-text { font-size: 14.6px; color: var(--ink-2); }
+  .hint-text b { color: var(--ink); font-weight: 600; }
+
+  /* ── скріншот з рамками ────────────────────────────────── */
+  figure { margin: 0; }
+  .shot {
+    position: relative;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--surface); box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .shot img { display: block; width: 100%; height: auto; }
+  .spot {
+    position: absolute;
+    margin: -5px 0 0 -5px; padding: 5px;
+    width: auto; background: transparent;
+    border: 2px solid var(--accent); border-radius: 7px;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+    cursor: pointer; opacity: .95;
+    transition: box-shadow .14s ease, transform .14s ease;
+  }
+  .spot:hover, .spot.on { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 30%, transparent); transform: scale(1.015); }
+  .spot:focus-visible { outline: 3px solid var(--warn); outline-offset: 3px; }
+  .spot-num {
+    position: absolute; top: -12px; left: -12px;
+    display: grid; place-items: center;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    font: 600 12px/1 var(--mono-font);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .3);
+  }
+  .spot-num.tr { left: auto; right: -12px; }
+  .spot-num.bl { top: auto; bottom: -12px; }
+  .spot-num.br { top: auto; bottom: -12px; left: auto; right: -12px; }
+  .shot.bare .spot { opacity: 0; pointer-events: none; }
+  .shot-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-top: 10px;
+  }
+  figcaption { font: 400 13px/1.5 var(--body-font); color: var(--muted); }
+  .toggle {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; gap: 7px;
+    font: 500 12.5px/1 var(--body-font); color: var(--ink-2);
+    padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--surface); cursor: pointer;
+  }
+  .toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── плашки ────────────────────────────────────────────── */
+  .note {
+    display: grid; grid-template-columns: auto 1fr; gap: 12px;
+    margin: 22px 0 0; padding: 14px 16px;
+    border-radius: 8px; font-size: 14.8px;
+    border-left: 3px solid var(--accent); background: var(--accent-soft); color: var(--ink-2);
+  }
+  .note b { color: var(--ink); }
+  .note--warn { border-left-color: var(--warn); background: var(--warn-soft); }
+  .note--ok { border-left-color: var(--ok); background: var(--ok-soft); }
+  .note-tag { font: 500 11px/1.5 var(--mono-font); letter-spacing: .08em; text-transform: uppercase; color: var(--warn); }
+  .note--ok .note-tag { color: var(--ok); }
+  .note:not(.note--warn):not(.note--ok) .note-tag { color: var(--accent); }
+  code {
+    font: 400 .92em/1.4 var(--mono-font);
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+    padding: .12em .38em; border-radius: 4px;
+    word-break: break-word;
+  }
+
+  /* ── лист ──────────────────────────────────────────────── */
+  .letter { display: grid; grid-template-columns: minmax(240px, 320px) 1fr; gap: 26px; align-items: start; margin-top: 26px; }
+  @media (max-width: 900px) { .letter { grid-template-columns: 1fr; } }
+  .letter-meta { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  .letter-meta div { display: grid; gap: 3px; }
+  .letter-meta dt { font: 500 11px/1 var(--mono-font); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .letter-meta dd { margin: 0; font: 500 14.5px/1.45 var(--body-font); }
+  .letter-shot { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); box-shadow: var(--shadow); max-height: 460px; overflow-y: auto; }
+  .letter-shot img { display: block; width: 100%; height: auto; }
+
+  /* ── відео ─────────────────────────────────────────────── */
+  .video-block { scroll-margin-top: 68px; margin-top: 44px; padding-top: 34px; border-top: 1px dashed var(--line); }
+  .video-block h3 { font: 600 20px/1.25 var(--step-font); margin: 0 0 6px; }
+  .video-block p { margin: 0 0 16px; color: var(--ink-2); max-width: 62ch; }
+  video { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); background: #000; box-shadow: var(--shadow); }
+
+  /* ── чекліст ───────────────────────────────────────────── */
+  .check {
+    display: flex; align-items: center; gap: 10px;
+    margin-top: 26px; padding: 12px 14px;
+    border: 1px dashed var(--line); border-radius: 8px;
+    font: 500 14.5px/1 var(--body-font); color: var(--ink-2);
+    cursor: pointer; user-select: none;
+    background: var(--surface);
+  }
+  .check input { width: 17px; height: 17px; accent-color: var(--ok); cursor: pointer; }
+  .check.done { border-style: solid; border-color: var(--ok); color: var(--ok); background: var(--ok-soft); }
+
+  /* ── фінал ─────────────────────────────────────────────── */
+  .next { margin-top: 52px; padding: 30px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+  .next h2 { font: 600 24px/1.2 var(--step-font); margin: 0 0 8px; }
+  .next p { margin: 0 0 18px; color: var(--ink-2); max-width: 64ch; }
+  .next ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; color: var(--ink-2); }
+  .next ol b { color: var(--ink); }
+  footer { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+  /* ── повернення на головну ─────────────────────────────── */
+  .home-link {
+    display: inline-flex; align-items: center; gap: 7px; margin: 22px 0 -8px;
+    padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--surface); color: var(--ink-2); text-decoration: none;
+    font: 500 13.5px/1 var(--body-font);
+  }
+  .home-link:hover, .home-link:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+  .home-link span { font-size: 15px; line-height: 1; }
+
+  /* ── навігація між розділами ───────────────────────────── */
+  .chapters { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
+  .chapters a {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--surface); color: var(--ink-2); text-decoration: none;
+    font: 500 14px/1 var(--body-font);
+  }
+  .chapters a:hover, .chapters a:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+  .chapters a.current { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 30%, transparent); color: var(--accent); }
+  .chapters i { font-style: normal; font: 600 11px/1 var(--mono-font); opacity: .7; }
+
+
+  /* ── розділ 12: таблиці, приклади, рецепти ─────────────── */
+  .tbl { width: 100%; border-collapse: collapse; margin: 24px 0 0; font-size: 14.6px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: block; overflow-x: auto; }
+  .tbl th, .tbl td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+  .tbl th { font: 500 11.5px/1.3 var(--mono-font); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--paper); }
+  .tbl tr:last-child td { border-bottom: 0; }
+  .tbl b { color: var(--ink); }
+  .ex { margin: 22px 0 0; padding: 14px 16px; border: 1px dashed color-mix(in srgb, var(--ok) 55%, var(--line)); border-radius: 8px; background: var(--ok-soft); color: var(--ink-2); font-size: 14.8px; }
+  .ex b { color: var(--ink); }
+  figure.plain { margin-top: 24px; }
+  figure.plain img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+  figure.plain figcaption { margin-top: 8px; }
+  .step-body figure.plain { margin-top: 0; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .list { margin: 22px 0 0; padding-left: 20px; color: var(--ink-2); display: grid; gap: 8px; }
+  .list b { color: var(--ink); }
+  .recipes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 24px; }
+  .recipe { padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+  .recipe h3 { font: 600 17px/1.3 var(--step-font); margin: 0 0 10px; }
+  .recipe ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--ink-2); font-size: 14.6px; }
+  @media (max-width: 640px) { .wrap { padding: 0 16px 72px; } .step-head { grid-template-columns: 40px 1fr; gap: 12px; } .step-num { font-size: 26px; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <a class="home-link" href="index.html"><span>&#8592;</span>Усі розділи інструкції</a>
+  <header class="masthead">
+    <p class="kicker">CyberOS · інструкція, розділ 12</p>
+    <h1>Програма лояльності</h1>
+    <p class="lede">Як клуб утримує гравців: рівні та XP, досягнення й квести, кешбек за поповнення і за витрати, знижки, промокоди й реферали. Для кожного механізму: де він у панелі, як рахується і приклад із цифрами.</p>
+    <dl class="facts">
+      <div><dt>Де в панелі</dt><dd>Лояльність → Рівні, Кешбеки, Промокоди, Реферали</dd></div>
+      <div><dt>Хто налаштовує</dt><dd>Власник або роль з правами на лояльність</dd></div>
+      <div><dt>Що бачить гравець</dt><dd>Shell на ПК і Telegram Mini App</dd></div>
+    </dl>
+  </header>
+
+  <nav class="rail" aria-label="Кроки розділу">
+    <a class="rail-home" href="index.html"><i>&#9666;</i>Розділи</a>
+    <a href="#step-1" data-rail=1><i>1</i>Як влаштовано</a>
+    <a href="#step-2" data-rail=2><i>2</i>Рівні й XP</a>
+    <a href="#step-3" data-rail=3><i>3</i>Досягнення</a>
+    <a href="#step-4" data-rail=4><i>4</i>Квести</a>
+    <a href="#step-5" data-rail=5><i>5</i>Множники</a>
+    <a href="#step-6" data-rail=6><i>6</i>Кешбек за поповнення</a>
+    <a href="#step-7" data-rail=7><i>7</i>Кешбек за витрати</a>
+    <a href="#step-8" data-rail=8><i>8</i>Витрата бонусів</a>
+    <a href="#step-9" data-rail=9><i>9</i>Знижки й групи</a>
+    <a href="#step-10" data-rail=10><i>10</i>Промокоди</a>
+    <a href="#step-11" data-rail=11><i>11</i>Реферали</a>
+    <a href="#step-12" data-rail=12><i>12</i>Гравець</a>
+    <a href="#step-13" data-rail=13><i>13</i>Мережа</a>
+    <a href="#step-14" data-rail=14><i>14</i>Рецепти</a>
+  </nav>
+
+  <main>
+    <!-- 1 -->
+    <section class="step" id="step-1">
+      <div class="step-head"><span class="step-num">01</span><div>
+        <h2>Як влаштована програма</h2>
+        <p>У гравця в клубі <b>два окремі баланси</b> і <b>один рівень</b>. Усе в програмі лояльності крутиться довкола цих трьох речей.</p>
+      </div></div>
+      <table class="tbl">
+        <thead><tr><th></th><th>Що це</th><th>Звідки береться</th><th>На що йде</th></tr></thead>
+        <tbody>
+          <tr><td><b>Основний баланс</b></td><td>Реальні гроші гравця</td><td>Поповнення на касі (готівка, картка) або онлайн</td><td>Ігровий час, абонементи, бар. Можна повернути гравцю через «Повернення поповнення»</td></tr>
+          <tr><td><b>Бонусний баланс</b></td><td>Бонуси клубу, 1 бонус = 1 ₴</td><td>Кешбек за поповнення і за витрати, досягнення й квести, реферали, промокод «Бонуси на баланс», ручне «Нарахувати»</td><td>Лише те, що клуб дозволив оплачувати бонусами. Не виводиться грошима і згорає за «Терміном дії бонусів»</td></tr>
+          <tr><td><b>Рівень і XP</b></td><td>Прогрес гравця: ROOKIE, REGULAR, PRO…</td><td>XP за досягнення й квести</td><td>Від рівня залежать множник кешбеку за поповнення і відсоток кешбеку за витрати, нагороди рівнів</td></tr>
+        </tbody>
+      </table>
+      <div class="note"><span class="note-tag">Головне правило</span><span>Бонуси нараховуються лише з <b>грошей</b>. Частина, оплачена бонусами, нових бонусів не дає. Повернення покупки забирає бонуси, нараховані за неї.</span></div>
+      <div class="note note--ok"><span class="note-tag">XP і бонуси разом</span><span>Кожен XP, отриманий за досягнення чи квест, водночас зараховується на бонусний баланс клубу 1:1. Досягнення на +50 XP дає і +50 XP до рівня, і +50 ₴ бонусами.</span></div>
+      <label class="check"><input type="checkbox" data-step="1"> Зрозуміло, де гроші, де бонуси, де рівень</label>
+    </section>
+
+    <!-- 2 -->
+    <section class="step" id="step-2">
+      <div class="step-head"><span class="step-num">02</span><div>
+        <h2>Рівні та XP</h2>
+        <p><b>Лояльність → Рівні</b>. Угорі «Валюта програми»: назва валюти (XP, бали, будь-яка своя) і «Частка повернення», тобто який відсоток доходу від досягнення повертати гравцю валютою. Нижче «Драбина рівнів»: кожен рівень має поріг XP, опис і нагороду.</p>
+      </div></div>
+      <figure class="plain"><img src="shots/loyalty-l1-currency.png" alt="Валюта програми: назва валюти і частка повернення."><figcaption>Валюта програми: назва і частка повернення.</figcaption></figure>
+      <figure class="plain"><img src="shots/loyalty-l2-ladder.png" alt="Драбина рівнів від ROOKIE до PARAGON з порогами XP і нагородами."><figcaption>Драбина рівнів: поріг XP, опис і нагорода кожного рівня. Кнопка «AI · Згенерувати систему» пропонує драбину під ваш клуб.</figcaption></figure>
+      <div class="ex"><b>Приклад.</b> Драбина ROOKIE 0 → REGULAR 2 000 → PRO 8 000 XP. Гравець має 1 950 XP і отримує досягнення «Кавоман» на +50 XP. Він стає REGULAR, отримує нагороду рівня («1 безкоштовна година»), а з наступної витрати діє відсоток кешбеку REGULAR.</div>
+      <div class="note note--warn"><span class="note-tag">Обережно з «Рівнями»</span><span>Збереження сторінки «Рівні» скидає «Множники за рівнями» кешбеку за поповнення до стандартних. Після змін драбини загляньте в <b>Кешбеки</b> і перевірте множники.</span></div>
+      <div class="note"><span class="note-tag">Аналітична довідка</span><span>Внизу сторінки панель рахує, за скільки місяців активний гравець дійде до кожного рівня, і «Здоров'я економіки»: скільки прибутку забирає лояльність. Якщо до REGULAR виходить 22 місяці, пороги зависокі: зменшіть їх або додайте множники.</span></div>
+      <figure class="plain"><img src="shots/loyalty-l6-economy.png" alt="Здоров'я економіки: маржа, незгоряння, скільки прибутку йде на лояльність."><figcaption>«Здоров'я економіки»: чи лишається клуб у плюсі за поточних налаштувань.</figcaption></figure>
+      <label class="check"><input type="checkbox" data-step="2"> Драбина рівнів налаштована</label>
+    </section>
+
+    <!-- 3 -->
+    <section class="step" id="step-3">
+      <div class="step-head"><span class="step-num">03</span><div>
+        <h2>Досягнення</h2>
+        <p>Нагороди за зроблене: години, візити, витрати, куплений товар. <b>Рівні → Досягнення → «Нове досягнення»</b>. Можна згенерувати через AI або заповнити вручну.</p>
+      </div></div>
+      <div class="step-body">
+        <ol class="hints">
+          <li><span class="hint-num">1</span><span class="hint-text"><b>Рідкість</b>: звичайне, рідкісне, епічне, легендарне. Впливає на вигляд картки в Shell і Mini App.</span></li>
+          <li><span class="hint-num">2</span><span class="hint-text"><b>Повторюваність</b>: один раз на гравця або повторюване (щоразу, щомісяця, щороку).</span></li>
+          <li><span class="hint-num">3</span><span class="hint-text"><b>Критерій</b>: візити, години, витрати, товар; з часом доби, днями тижня і зоною. Можна кілька критеріїв, мають виконатися всі.</span></li>
+          <li><span class="hint-num">4</span><span class="hint-text"><b>Нагорода XP</b> рахується сама: «Мін. дохід» (скільки клуб заробить на виконанні) × «Частка повернення».</span></li>
+        </ol>
+        <figure class="plain"><img src="shots/loyalty-l7-achievement-form.png" alt="Форма нового досягнення."><figcaption>Нове досягнення: рідкість, повторюваність, критерій і автоматична нагорода.</figcaption></figure>
+      </div>
+      <div class="ex"><b>Приклад.</b> «Кавоман: купи 10 кав». Кава 25 ₴, отже «Мін. дохід» 250 ₴. Частка повернення 20%: 250 × 20% = <b>+50 XP</b> і +50 ₴ бонусами. Гравець отримує це один раз, коли куплена десята кава.</div>
+      <div class="ex"><b>Ще приклад.</b> «VIP-резидент: 20 годин у зоні VIP». Година VIP 90 ₴, мін. дохід 1 800 ₴, частка 20% = <b>+360 XP</b>.</div>
+      <figure class="plain"><img src="shots/loyalty-l3-achievements.png" alt="Список досягнень клубу з умовами та нагородами."><figcaption>Список досягнень: умова виконання простими словами й нагорода.</figcaption></figure>
+      <label class="check"><input type="checkbox" data-step="3"> Є 5–10 досягнень під ваш клуб</label>
+    </section>
+
+    <!-- 4 -->
+    <section class="step" id="step-4">
+      <div class="step-head"><span class="step-num">04</span><div>
+        <h2>Квести</h2>
+        <p>Обмежені в часі завдання: діють лише у своє вікно, наприклад «сьогодні 13:00–15:00». Минув час, квест неактуальний. <b>Рівні → вкладка «Квести» → «Новий квест»</b>. «Згенерувати» пише квест за вашим описом із зонами й товарами клубу.</p>
+      </div></div>
+      <figure class="plain"><img src="shots/loyalty-l8-quests.png" alt="Список квестів з вікном дії, статусом і нагородою."><figcaption>Квести: опис, коли діє, статус і нагорода.</figcaption></figure>
+      <div class="ex"><b>Приклад.</b> У вівторок о 14:00 зал напівпорожній. Квест «Полуднева гра: зіграй щонайменше годину» з вікном 13:00–15:00 і нагородою +20 XP. Гравці бачать його в Shell і в Mini App і приходять саме в цей час.</div>
+      <div class="note"><span class="note-tag">Показувати гравцям</span><span>Перемикач «Показувати гравцям квести й досягнення» на сторінці «Рівні». Вимкнений: нарахування тривають, але гравець їх не бачить.</span></div>
+      <label class="check"><input type="checkbox" data-step="4"> Квест на тихі години створено</label>
+    </section>
+
+    <!-- 5 -->
+    <section class="step" id="step-5">
+      <div class="step-head"><span class="step-num">05</span><div>
+        <h2>Множники і стеля</h2>
+        <p><b>Множники</b> збільшують нарахування XP у певні години або за серію днів. <b>Стеля на день</b> обмежує, скільки валюти гравець отримає за добу з усіх джерел разом.</p>
+      </div></div>
+      <figure class="plain"><img src="shots/loyalty-l4-multipliers.png" alt="Множники: серія днів і off-peak бонус."><figcaption>Множники: «Серія днів» (+10% за кожен день поспіль, максимум +100%) і «Off-peak бонус» ×2 у будні 09:00–17:00.</figcaption></figure>
+      <figure class="plain"><img src="shots/loyalty-l5-cap.png" alt="Захист економіки: стеля на день."><figcaption>Захист економіки: не більше 1 500 XP за добу.</figcaption></figure>
+      <div class="ex"><b>Приклад.</b> Квест дає 30 XP. Гравець виконав його в будній день о 11:00: off-peak ×2 = <b>60 XP</b>. Якщо він приходить уже 4-й день поспіль, серія додає ще +40%.</div>
+      <label class="check"><input type="checkbox" data-step="5"> Множники й стеля перевірені</label>
+    </section>
+
+    <!-- 6 -->
+    <section class="step" id="step-6">
+      <div class="step-head"><span class="step-num">06</span><div>
+        <h2>Кешбек за поповнення</h2>
+        <p><b>Лояльність → Кешбеки → «Кешбек за поповнення»</b>. Коли гравець поповнює основний баланс, відсоток від суми йде на бонусний баланс. Відсоток залежить від суми (пороги) і множиться на множник рівня. Має власний перемикач.</p>
+      </div></div>
+      <figure class="plain"><img src="shots/loyalty-c2-topup.png" alt="Кешбек за поповнення: пороги і множники за рівнями."><figcaption>Пороги від суми поповнення і множники рівнів. «Скинути до стандартних» ставить 500 / 1000 / 2000 ₴ → 5 / 10 / 15%.</figcaption></figure>
+      <table class="tbl">
+        <thead><tr><th>Поповнення</th><th>Поріг</th><th>Рівень і множник</th><th>Бонусів</th></tr></thead>
+        <tbody>
+          <tr><td>300 ₴</td><td>нижче 500 ₴</td><td>будь-який</td><td>0 ₴</td></tr>
+          <tr><td>500 ₴</td><td>5%</td><td>ROOKIE ×1</td><td>500 × 5% × 1 = <b>25 ₴</b></td></tr>
+          <tr><td>1 000 ₴</td><td>10%</td><td>PRO ×1,2</td><td>1 000 × 10% × 1,2 = <b>120 ₴</b></td></tr>
+          <tr><td>2 000 ₴</td><td>15%</td><td>PARAGON ×1,75</td><td>2 000 × 15% × 1,75 = <b>525 ₴</b></td></tr>
+        </tbody>
+      </table>
+      <div class="note"><span class="note-tag">Множник ×0</span><span>×1 нічого не змінює, ×0 означає, що рівень за поповнення нічого не отримує. Вимкнений перемикач зберігає пороги й множники, але каса перестає показувати бонус, а Shell ховає відсоток.</span></div>
+      <label class="check"><input type="checkbox" data-step="6"> Пороги кешбеку за поповнення задані</label>
+    </section>
+
+    <!-- 7 -->
+    <section class="step" id="step-7">
+      <div class="step-head"><span class="step-num">07</span><div>
+        <h2>Кешбек за витрати</h2>
+        <p><b>Кешбеки → «Кешбек за витрати»</b>. Модель, як у Senet: гравець дійшов до рівня і далі отримує відсоток з кожної своєї витрати. Працює незалежно від кешбеку за поповнення, типово вимкнений.</p>
+      </div></div>
+      <figure class="plain"><img src="shots/loyalty-c3-spend-on.png" alt="Кешбек за витрати: відсоток для кожного рівня, джерела, приклад розрахунку."><figcaption>Відсоток для кожного рівня, три джерела і приклад розрахунку прямо на сторінці.</figcaption></figure>
+      <div class="step-body">
+        <ol class="hints">
+          <li><span class="hint-num">1</span><span class="hint-text"><b>Кешбек за рівнями.</b> Готовий відсоток, нічого не множиться: ELITE 7% означає 7% з кожної витрати. 0% означає, що рівень нічого не отримує.</span></li>
+          <li><span class="hint-num">2</span><span class="hint-text"><b>З чого рахувати</b>: ігровий час, абонементи, товари бару (товари, комбо, послуги). Зняли галочку, і ці витрати нічого не дають.</span></li>
+          <li><span class="hint-num">3</span><span class="hint-text"><b>Коли нараховується.</b> Ігровий час: один раз, у кінці сеансу, від грошей, списаних за нього. Абонементи й бар: коли чек оплачено. Гра за абонементом кешбеку вже не дає.</span></li>
+          <li><span class="hint-num">4</span><span class="hint-text"><b>База</b>: гроші після знижки (баланс, готівка, картка, онлайн). Частина, оплачена бонусами, і каси без оплати нічого не дають.</span></li>
+          <li><span class="hint-num">5</span><span class="hint-text"><b>Персональний відсоток</b>: картка клієнта → «Інфо» → «Персональний кешбек за витрати». Порожнє: за рівнем. Число: закріплено, рівень не впливає.</span></li>
+        </ol>
+        <figure class="plain"><img src="shots/loyalty-k1-client-loyalty.png" alt="Картка клієнта: рівень, група, діюча знижка, персональний кешбек за витрати."><figcaption>Картка клієнта: рівень, група, діюча знижка і персональний кешбек за витрати.</figcaption></figure>
+      </div>
+      <table class="tbl">
+        <thead><tr><th>Ситуація (PRO = 5%)</th><th>Розрахунок</th><th>Бонусів</th></tr></thead>
+        <tbody>
+          <tr><td>Зіграв на 200 ₴ з балансу</td><td>200 × 5%</td><td><b>+10 ₴</b> у кінці сеансу</td></tr>
+          <tr><td>Те саме, але 50 ₴ із 200 оплачено бонусами</td><td>150 × 5%</td><td><b>+7,50 ₴</b></td></tr>
+          <tr><td>Абонемент за 300 ₴, знижка групи 15%</td><td>255 × 5%</td><td><b>+12,75 ₴</b> при купівлі; гра за ним нічого не додає</td></tr>
+          <tr><td>Бар 80 ₴, галочка «Товари бару» знята</td><td>не рахується</td><td>0 ₴</td></tr>
+          <tr><td>Персональний кешбек 20% у гравця PRO, бар 30 ₴</td><td>30 × 20%</td><td><b>+6 ₴</b></td></tr>
+          <tr><td>Повернув товар за 30 ₴</td><td>списуємо нараховане</td><td><b>−1,50 ₴</b> (якщо бонуси вже витрачені, знімається скільки є)</td></tr>
+          <tr><td>Гість з кодом чека</td><td>рівня немає</td><td>0 ₴</td></tr>
+        </tbody>
+      </table>
+      <figure class="plain"><img src="shots/loyalty-k2-history.png" alt="Історія балансу: сесія −5 ₴ і рядок «Кешбек за витрати» +0,25 ₴."><figcaption>Перевірено на тестовому клубі: сесія 8 хв за −5 ₴ і один рядок «Кешбек за витрати · ROOKIE 5% · з 5 ₴ · Ігровий час +0,25 ₴».</figcaption></figure>
+      <div class="note note--warn"><span class="note-tag">Обидва кешбеки разом</span><span>Якщо ввімкнені і пороги за поповнення, і кешбек за витрати, панель попереджає: гравець отримає бонуси двічі. Приклад: поповнив 1 000 ₴ (+100 ₴ за поповнення), купив з балансу абонемент за 300 ₴ (+15 ₴ за витрату при 5%). Обидва нарахування бонусні, реальних грошей клуб не віддає. Це не блокується, вирішуєте ви.</span></div>
+      <div class="note"><span class="note-tag">На клуб, не на мережу</span><span>Налаштування кешбеку за витрати окремі в кожному клубі. Рівень гравця спільний для мережі, але в клубі, де кешбек вимкнений, нарахувань немає.</span></div>
+      <label class="check"><input type="checkbox" data-step="7"> Відсотки рівнів і джерела вибрані</label>
+    </section>
+
+    <!-- 8 -->
+    <section class="step" id="step-8">
+      <div class="step-head"><span class="step-num">08</span><div>
+        <h2>Термін дії і витрата бонусів</h2>
+        <p><b>Кешбеки → «Термін дії бонусів»</b>: один для всіх бонусів клубу, з обох кешбеків. Стандартно 180 днів, максимум 3 650.</p>
+      </div></div>
+      <figure class="plain"><img src="shots/loyalty-c1-expiry.png" alt="Термін дії бонусів у днях."><figcaption>Термін дії бонусів спільний для всіх бонусів клубу.</figcaption></figure>
+      <table class="tbl">
+        <thead><tr><th>Де</th><th>Як оплатити бонусами</th></tr></thead>
+        <tbody>
+          <tr><td>Товари на касі</td><td>Лише позиції, яким дозволено оплату бонусами. Увімкніть «Бонуси» під чеком: вони покриють ціну повністю або частково, решту клієнт доплатить.</td></tr>
+          <tr><td>Абонементи</td><td>У тарифі абонемента ввімкніть оплату бонусами. Бонуси покривають ціну після знижок без ліміту. На касі «Бонуси» під чеком, у Shell гравець обирає сам.</td></tr>
+          <tr><td>Ігровий час</td><td>Режим «Гра за бонуси»: Налаштування → Клуб → Білінг сесій, далі в тарифі блок «Оплата часу». Лише для зареєстрованих і лише передоплата.</td></tr>
+          <tr><td>Поповнення балансу</td><td>Не можна: бонуси не перетворюються на гроші.</td></tr>
+        </tbody>
+      </table>
+      <div class="ex"><b>Приклад «Гри за бонуси».</b> Тариф «Нічні бонусні години» 02:00–06:00, оплата лише бонусами. Гравець з 60 ₴ бонусів грає ці години, основний баланс не чіпається. Добрий спосіб дати бонусам цінність і завантажити нічний зал.</div>
+      <label class="check"><input type="checkbox" data-step="8"> Вирішено, на що можна витрачати бонуси</label>
+    </section>
+
+    <!-- 9 -->
+    <section class="step" id="step-9">
+      <div class="step-head"><span class="step-num">09</span><div>
+        <h2>Знижки: персональна і групи</h2>
+        <p>Знижки зменшують ціну, а не нараховують бонуси. <b>Персональна</b> задається в картці клієнта. <b>Групи</b>: Клієнти → «Групи» (наприклад «Військові», «Студенти»), у кожної свій відсоток і на що він діє: тарифи, абонементи, товари.</p>
+      </div></div>
+      <table class="tbl">
+        <thead><tr><th>Що</th><th>Як діє</th></tr></thead>
+        <tbody>
+          <tr><td>Персональна</td><td>Похвилинна оплата і абонементи з «Діє знижка клієнта». Товари за повною ціною, якщо знижку на них не дає група.</td></tr>
+          <tr><td>Група</td><td>Клієнт буває лише в одній групі. Як поєднується з персональною, обираєте в групі: «Більша з двох» або «Додати». Сума ніколи не більша за 100%.</td></tr>
+          <tr><td>Промокод на знижку</td><td>Ніколи не додається зверху до знижки клієнта: береться вигідніший.</td></tr>
+          <tr><td>Абонементи групи</td><td>Можна зробити абонемент «лише для групи»: продається тільки її клієнтам.</td></tr>
+        </tbody>
+      </table>
+      <div class="ex"><b>Приклад з картки.</b> Персональна 5%, група «QA Військовий» 20%, режим «Додати»: тарифи −25%, абонементи з «Діє знижка клієнта» −25%, товари −20% (персональна на товари не діє).</div>
+      <label class="check"><input type="checkbox" data-step="9"> Групи клієнтів створені</label>
+    </section>
+
+    <!-- 10 -->
+    <section class="step" id="step-10">
+      <div class="step-head"><span class="step-num">10</span><div>
+        <h2>Промокоди</h2>
+        <p><b>Лояльність → Промокоди → «Новий промокод»</b>: код, тип, значення, ліміт на клієнта, загальний ліміт і дати дії.</p>
+      </div></div>
+      <div class="step-body">
+        <ol class="hints">
+          <li><span class="hint-num">1</span><span class="hint-text"><b>Знижка %</b>: −10% з чека.</span></li>
+          <li><span class="hint-num">2</span><span class="hint-text"><b>Знижка ₴</b>: −50 ₴ з чека.</span></li>
+          <li><span class="hint-num">3</span><span class="hint-text"><b>Знижка на товар</b>: діє лише на вибраний товар у кошику.</span></li>
+          <li><span class="hint-num">4</span><span class="hint-text"><b>Бонуси на баланс</b>: нараховує суму на бонусний рахунок клієнта після оплати чека на касі. Ціна не змінюється, у Shell не діє. Це єдиний тип, що діє на поповнення.</span></li>
+        </ol>
+        <figure class="plain"><img src="shots/loyalty-p2-form.png" alt="Форма нового промокоду."><figcaption>Новий промокод: тип, значення, ліміти й дати.</figcaption></figure>
+      </div>
+      <div class="ex"><b>Приклад.</b> <code>WEEKEND10</code>, «Знижка %», 10%, ліміт на клієнта 1, дати пт–нд. Гравець купує абонемент за 300 ₴: −30 ₴, якщо в тарифі абонемента дозволено промокод. Промокод нічого не нараховує: це виручка, яку клуб вирішив не отримати, тому в аналітиці вона окремо від бонусів.</div>
+      <div class="ex"><b>Приклад для розіграшу.</b> <code>PRIZE50</code>, «Бонуси на баланс» +50 ₴, загальний ліміт 1, ліміт на клієнта 1. Хто перший назве код на касі, той отримає 50 ₴ бонусами.</div>
+      <label class="check"><input type="checkbox" data-step="10"> Перший промокод створено</label>
+    </section>
+
+    <!-- 11 -->
+    <section class="step" id="step-11">
+      <div class="step-head"><span class="step-num">11</span><div>
+        <h2>Реферали</h2>
+        <p><b>Лояльність → Реферали</b>. Гравець ділиться посиланням «Запросити друга» з Mini App. Коли запрошений робить перший платіж, той, хто запросив, отримує відсоток від нього бонусами.</p>
+      </div></div>
+      <figure class="plain"><img src="shots/loyalty-r1-program.png" alt="Реферальна програма: відсоток від першого платежу."><figcaption>Глибина ланцюга і відсоток від першого платежу запрошеного.</figcaption></figure>
+      <figure class="plain"><img src="shots/loyalty-r2-limits.png" alt="Запобіжники: мінімальний платіж, період перевірки, ліміти."><figcaption>Запобіжники від зловживань.</figcaption></figure>
+      <table class="tbl">
+        <thead><tr><th>Запобіжник</th><th>Навіщо</th></tr></thead>
+        <tbody>
+          <tr><td>Мін. платіж для активації</td><td>Бонус лише якщо перший платіж запрошеного не менший, наприклад, 200 ₴.</td></tr>
+          <tr><td>Період перевірки (cooldown)</td><td>Бонуси «очікують» N днів. Якщо платіж повернули, бонус не нарахується.</td></tr>
+          <tr><td>Ліміт рефералів на клієнта за місяць</td><td>Не більше N запрошених на місяць.</td></tr>
+          <tr><td>Ліміт виплат на клієнта за місяць</td><td>Не більше N ₴ бонусів за рефералів на місяць.</td></tr>
+        </tbody>
+      </table>
+      <div class="ex"><b>Приклад.</b> L1 = 10%, мін. платіж 200 ₴, перевірка 7 днів. Діана прийшла за посиланням Олега і поповнила 500 ₴. Через 7 днів Олег отримує <b>+50 ₴</b> бонусами. Якщо Діана за цей час повернула поповнення, бонус не нараховується.</div>
+      <label class="check"><input type="checkbox" data-step="11"> Реферальна програма налаштована</label>
+    </section>
+
+    <!-- 12 -->
+    <section class="step" id="step-12">
+      <div class="step-head"><span class="step-num">12</span><div>
+        <h2>Що бачить гравець</h2>
+        <p>Уся програма видна гравцю без пояснень адміністратора.</p>
+      </div></div>
+      <div class="pair">
+        <figure class="plain"><img src="shots/loyalty-m1-miniapp-quests.png" alt="Mini App: рівень, кешбек з кожної витрати, квести й досягнення."><figcaption>Mini App → «Квести й досягнення»: рівень, «кешбек 5% з кожної витрати», XP до наступного рівня, множник, квести.</figcaption></figure>
+        <figure class="plain"><img src="shots/loyalty-m2-miniapp-history.png" alt="Mini App: історія операцій з бонусами за покупку."><figcaption>Mini App → «Історія операцій»: під покупкою «+1,05 ₴ бонусів».</figcaption></figure>
+      </div>
+      <ul class="list">
+        <li><b>Shell на ПК</b>: у меню гравця рівень, XP до наступного рівня, квести й досягнення з прогресом, бонусний і основний баланс.</li>
+        <li><b>Mini App</b>: те саме плюс історія операцій з нарахованими бонусами і посилання «Запросити друга».</li>
+        <li><b>Бот Highlink ID</b>: повідомлення про початок і завершення сеансу.</li>
+      </ul>
+      <div class="note note--warn"><span class="note-tag">Поки в роботі</span><span>Рядок «кешбек N% з кожної витрати» і «+N ₴ бонусів» після сеансу в Shell на ПК ще не в поточній версії Shell (у Mini App уже є).</span></div>
+      <label class="check"><input type="checkbox" data-step="12"> Перевірили, як гравець бачить програму</label>
+    </section>
+
+    <!-- 13 -->
+    <section class="step" id="step-13">
+      <div class="step-head"><span class="step-num">13</span><div>
+        <h2>Мережа клубів</h2>
+        <p>Якщо клуби обʼєднані в мережу, частина програми спільна, частина окрема в кожному клубі.</p>
+      </div></div>
+      <table class="tbl">
+        <thead><tr><th>Спільне на мережу</th><th>Окреме в кожному клубі</th></tr></thead>
+        <tbody>
+          <tr><td>Рівень і XP гравця</td><td>Бонусний баланс: бонуси, зароблені в клубі, витрачаються лише в ньому</td></tr>
+          <tr><td>Основний баланс</td><td>Налаштування кешбеку за витрати</td></tr>
+          <tr><td>Персональна знижка, група клієнта, реферальний код</td><td>Досягнення й квести клубу (їх можна редагувати в кожному клубі)</td></tr>
+          <tr><td>Драбина рівнів і налаштування програми: змінюються лише в головному клубі мережі</td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="ex"><b>Приклад.</b> Гравець PRO заробив 40 ₴ бонусів у клубі на Оболоні. У клубі на Подолі він теж PRO, але цих 40 ₴ там не бачить. Якщо кешбек за витрати ввімкнений лише на Оболоні, на Подолі витрати бонусів не дають.</div>
+      <label class="check"><input type="checkbox" data-step="13"> Зрозуміло, що спільне, а що ні</label>
+    </section>
+
+    <!-- 14 -->
+    <section class="step" id="step-14">
+      <div class="step-head"><span class="step-num">14</span><div>
+        <h2>Готові рецепти</h2>
+        <p>Типові налаштування, з яких зручно почати.</p>
+      </div></div>
+      <div class="recipes">
+        <div class="recipe"><h3>«Як було в Senet»: відсоток з кожної витрати</h3><ol>
+          <li>Рівні: залиште драбину або згенеруйте свою.</li>
+          <li>Кешбеки → «Кешбек за витрати»: ROOKIE 0%, REGULAR 2%, PRO 5%, ELITE 7%, MASTER 10%; усі три джерела; «Зберегти правило».</li>
+          <li>Постійним гравцям, яким у Senet був закріплений відсоток, задайте «Персональний кешбек за витрати» в картці.</li>
+          <li>Пороги кешбеку за поповнення приберіть, якщо не хочете подвійних бонусів.</li></ol></div>
+        <div class="recipe"><h3>Завантажити тихі години</h3><ol>
+          <li>Множник «Off-peak» ×2 у будні 09:00–17:00.</li>
+          <li>Квест «Полуднева гра» 13:00–15:00 з нагородою.</li>
+          <li>Тариф «Гра за бонуси» вночі, щоб бонуси мали куди йти.</li></ol></div>
+        <div class="recipe"><h3>Більше поповнень наперед</h3><ol>
+          <li>Пороги 500 / 1 000 / 2 000 ₴ → 5 / 10 / 15%.</li>
+          <li>Множники рівнів 1 / 1,1 / 1,2 …: постійні отримують більше.</li>
+          <li>Термін дії 90 днів: бонуси стимулюють прийти знову.</li></ol></div>
+        <div class="recipe"><h3>Нові гравці від своїх</h3><ol>
+          <li>Реферали: L1 10%, мін. платіж 200 ₴, перевірка 7 днів, ліміт 5 осіб на місяць.</li>
+          <li>Досягнення «Перша година» на старті, щоб новачок одразу отримав перші XP.</li></ol></div>
+      </div>
+      <label class="check"><input type="checkbox" data-step="14"> Обрано рецепт для свого клубу</label>
+    </section>
+  </main>
+
+  <nav class="chapters" aria-label="Розділи інструкції">
+    <a href="index.html"><i>◂</i>Усі розділи</a>
+    <a href="instruction-07-clients.html"><i>07</i>Клієнти</a>
+    <a href="instruction-08-balance.html"><i>08</i>Поповнення балансу</a>
+    <a href="instruction-09-close-shift.html"><i>09</i>Закриття зміни</a>
+    <a href="senet-transfer.html"><i>11</i>Перенос із Senet</a>
+    <a class="current" href="instruction-12-loyalty.html"><i>12</i>Лояльність</a>
+  </nav>
+
+  <footer>
+    <span>CyberOS · інструкція власника, розділ 12</span>
+    <span>Знімки зроблені на тестовому клубі 27 листопада 2026</span>
+  </footer>
+</div>
+
+<script>
+  const KEY = 'cyberos-guide-12';
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { done = {}; }
+  const paint = () => {
+    document.querySelectorAll('.check input').forEach((input) => {
+      const n = input.dataset.step;
+      input.checked = !!done[n];
+      input.closest('.check').classList.toggle('done', !!done[n]);
+      document.querySelector('.rail a[data-rail="' + n + '"]')?.classList.toggle('done', !!done[n]);
+    });
+  };
+  document.querySelectorAll('.check input').forEach((input) => {
+    input.addEventListener('change', () => {
+      done[input.dataset.step] = input.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) { /* приватний режим */ }
+      paint();
+    });
+  });
+  paint();
+</script>
+
+</body>
+</html>

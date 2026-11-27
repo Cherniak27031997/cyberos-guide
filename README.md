@@ -14,6 +14,11 @@
 | 5. Shell у панелі | `instruction-05-shell.html` |
 | 6. Встановлення на ПК | `instruction-06-install.html` |
 | 7. Клієнти | `instruction-07-clients.html` |
+| 8. Поповнення балансу | `instruction-08-balance.html` |
+| 9. Закриття зміни | `instruction-09-close-shift.html` |
+| 10. Підготовка до бездиску | `diskless-launch.html` |
+| 11. Перенос даних із Senet | `senet-transfer.html` |
+| 12. Програма лояльності | `instruction-12-loyalty.html` |
 
 `index.html` — обкладинка зі списком розділів. Усе інше — `assets/`
 (стилі й скрипт), `shots/` (знімки) і `videos/` (відео проходу).
@@ -50,6 +55,8 @@ Actions не потрібно. Файл `.nojekyll` вимикає Jekyll, що�
 
 Після змін у панелі достатньо перезапустити відповідний `record_*.py` +
 `build_*.py`, потім `build_site.py`.
+
+Розділ 12 написаний вручну (без `build_*.py`): знімки з тестового клубу лежать у `shots/loyalty-*.png`.
 
 Розділ 6 — єдиний, знятий не браузером: кадри інсталятора зроблені на живій
 Windows-машині через `tools/wini.sh`.
