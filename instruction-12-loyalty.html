@@ -292,6 +292,9 @@
   .chapters i { font-style: normal; font: 600 11px/1 var(--mono-font); opacity: .7; }
 
 
+  .rail a.active { background: var(--accent); color: #fff; }
+  .rail a.active i { background: rgba(255,255,255,.22); color: #fff; }
+  .rail a.active.done i { background: rgba(255,255,255,.22); color: #fff; }
   /* ── розділ 12: таблиці, приклади, рецепти ─────────────── */
   .tbl { width: 100%; border-collapse: collapse; margin: 24px 0 0; font-size: 14.6px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: block; overflow-x: auto; }
   .tbl th, .tbl td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); color: var(--ink-2); }
@@ -662,6 +665,33 @@
     });
   });
   paint();
+
+  // підсвітка кроку, який зараз на екрані
+  const railLinks = [...document.querySelectorAll('.rail a[data-rail]')];
+  const rail = document.querySelector('.rail');
+  const steps = [...document.querySelectorAll('section.step')];
+  let current = null;
+  const setActive = (id) => {
+    if (id === current) return; current = id;
+    railLinks.forEach((a) => {
+      const on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('active', on);
+      if (on) { a.setAttribute('aria-current', 'step');
+        const l = a.offsetLeft - rail.clientWidth / 2 + a.offsetWidth / 2;
+        rail.scrollTo({ left: Math.max(0, l), behavior: 'smooth' }); }
+      else a.removeAttribute('aria-current');
+    });
+  };
+  const onScroll = () => {
+    const line = (rail.getBoundingClientRect().bottom || 0) + 80;
+    let id = steps[0].id;
+    for (const s of steps) { if (s.getBoundingClientRect().top <= line) id = s.id; }
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id = steps[steps.length - 1].id;
+    setActive(id);
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
 </script>
 
 </body>
